@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mayank Mandhani — Student Career Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:10pt;}
+  body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;line-height:1.6;}
+  .page{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:18mm 18mm 16mm;}
+  .cover-page{display:flex;flex-direction:column;justify-content:space-between;min-height:297mm;padding:22mm 20mm;}
+  @media print{
+    .page{margin:0;padding:15mm 16mm;}
+    .cover-page{padding:20mm 18mm;}
+    .page-break{page-break-before:always;}
+  }
+  @media screen{
+    body{background:#e8e5e0;padding:20px 0;}
+    .page{margin:0 auto 24px;box-shadow:0 4px 32px rgba(0,0,0,0.12);border-radius:2px;}
+  }
+  .serif{font-family:'EB Garamond',Georgia,serif;}
+  h1{font-family:'EB Garamond',Georgia,serif;font-weight:500;}
+  h2{font-family:'Inter',sans-serif;font-size:7pt;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#888;margin-bottom:14px;}
+  h3{font-family:'EB Garamond',Georgia,serif;font-size:13pt;font-weight:500;color:#1a1a1a;margin-bottom:4px;}
+  p{font-size:9.5pt;color:#333;line-height:1.75;margin-bottom:10px;}
+  a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+  .rule{border:none;border-top:0.5px solid #d0cdc8;margin:18px 0;}
+  .rule-heavy{border:none;border-top:1px solid #1a1a1a;margin:14px 0 18px;}
+  .cover-eyebrow{font-size:7pt;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#888;margin-bottom:40px;}
+  .cover-title{font-family:'EB Garamond',Georgia,serif;font-size:38pt;font-weight:400;line-height:1.1;color:#1a1a1a;margin-bottom:16px;}
+  .cover-name{font-family:'EB Garamond',Georgia,serif;font-size:26pt;font-weight:500;color:#1a1a1a;margin-bottom:10px;}
+  .cover-subtitle{font-size:9.5pt;color:#666;letter-spacing:0.04em;margin-bottom:40px;}
+  .cover-quote{font-family:'EB Garamond',Georgia,serif;font-size:13pt;font-style:italic;color:#555;border-left:2px solid #1a1a1a;padding-left:16px;line-height:1.6;max-width:380px;}
+  .cover-footer{font-size:8pt;color:#aaa;letter-spacing:0.06em;}
+  .section{margin-bottom:22px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .profile-row{display:flex;align-items:flex-start;gap:24px;margin-bottom:20px;}
+  .avatar{width:64px;height:64px;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .avatar-initials{font-family:'EB Garamond',Georgia,serif;font-size:18pt;color:#fff;font-weight:400;}
+  .profile-meta{flex:1;}
+  .profile-name{font-family:'EB Garamond',Georgia,serif;font-size:20pt;font-weight:500;line-height:1.1;margin-bottom:4px;}
+  .profile-title{font-size:8.5pt;color:#666;letter-spacing:0.05em;margin-bottom:10px;}
+  .contact-grid{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:8.5pt;color:#555;}
+  .contact-label{color:#aaa;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;font-size:7pt;}
+  .timeline{position:relative;padding-left:20px;}
+  .timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:0.5px;background:#d0cdc8;}
+  .tl-item{position:relative;margin-bottom:16px;}
+  .tl-item::before{content:'';position:absolute;left:-18px;top:6px;width:7px;height:7px;border-radius:50%;background:#1a1a1a;border:2px solid #fff;box-shadow:0 0 0 0.5px #1a1a1a;}
+  .tl-year{font-size:7.5pt;font-weight:600;color:#aaa;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px;}
+  .tl-title{font-size:10pt;font-weight:500;color:#1a1a1a;margin-bottom:2px;}
+  .tl-sub{font-size:8.5pt;color:#666;}
+  .tl-grade{display:inline-block;font-size:7.5pt;font-weight:600;background:#f0ede8;color:#555;padding:2px 8px;border-radius:10px;margin-top:4px;}
+  .skill-item{margin-bottom:10px;}
+  .skill-name{font-size:9pt;font-weight:500;color:#1a1a1a;margin-bottom:4px;}
+  .skill-bar-bg{height:2px;background:#e8e5e0;border-radius:2px;}
+  .skill-bar{height:2px;background:#1a1a1a;border-radius:2px;}
+  .skill-tag{display:inline-block;font-size:8pt;color:#555;background:#f4f1ec;padding:4px 10px;border-radius:2px;margin:3px 4px 3px 0;border:0.5px solid #e0ddd8;}
+  .value-card{border:0.5px solid #e0ddd8;border-radius:2px;padding:12px;background:#faf9f7;}
+  .value-name{font-size:9pt;font-weight:600;color:#1a1a1a;margin-bottom:4px;}
+  .value-desc{font-size:8.5pt;color:#666;line-height:1.6;}
+  .resume-name{font-family:'EB Garamond',Georgia,serif;font-size:22pt;font-weight:500;text-align:center;margin-bottom:6px;}
+  .resume-contact{text-align:center;font-size:8.5pt;color:#555;margin-bottom:14px;line-height:1.8;}
+  .resume-section-title{font-size:8pt;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#1a1a1a;border-bottom:1px solid #1a1a1a;padding-bottom:3px;margin-bottom:10px;}
+  .resume-summary{font-size:9pt;color:#333;line-height:1.7;margin-bottom:14px;}
+  .resume-item{margin-bottom:10px;}
+  .resume-item-header{display:flex;justify-content:space-between;align-items:baseline;}
+  .resume-item-title{font-size:9.5pt;font-weight:600;color:#1a1a1a;}
+  .resume-item-date{font-size:8pt;color:#888;}
+  .resume-item-sub{font-size:8.5pt;color:#555;font-style:italic;margin-bottom:3px;}
+  .resume-item-desc{font-size:8.5pt;color:#444;line-height:1.65;}
+  .skills-inline{font-size:8.5pt;color:#333;line-height:1.8;margin-bottom:6px;}
+  .letter-meta{font-size:8.5pt;color:#555;margin-bottom:20px;line-height:1.8;}
+  .letter-body{font-size:9.5pt;color:#333;line-height:1.85;}
+  .letter-body p{margin-bottom:14px;}
+  .placeholder{background:#f0ede8;padding:0 4px;border-radius:2px;font-style:italic;color:#888;}
+  .principle{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+  .principle-num{font-family:'EB Garamond',Georgia,serif;font-size:18pt;color:#ddd;font-weight:400;line-height:1;flex-shrink:0;width:24px;}
+  .principle-text{font-size:9.5pt;color:#333;line-height:1.7;}
+  .principle-text strong{font-weight:600;color:#1a1a1a;}
+  .final-quote{font-family:'EB Garamond',Georgia,serif;font-size:15pt;font-style:italic;color:#555;line-height:1.6;text-align:center;padding:30px 20px;border-top:0.5px solid #d0cdc8;border-bottom:0.5px solid #d0cdc8;margin:20px 0 30px;}
+  /* Astra Studio */
+  .astra-header{display:flex;align-items:center;gap:20px;margin-bottom:16px;}
+  .astra-logo-wrap{flex-shrink:0;width:110px;height:56px;display:flex;align-items:center;justify-content:center;background:#f7f7f9;border:0.5px solid #e4e2ee;border-radius:4px;overflow:hidden;padding:6px;}
+  .astra-logo-wrap img{width:100%;height:100%;object-fit:contain;}
+  .astra-name{font-family:'EB Garamond',Georgia,serif;font-size:15pt;font-weight:500;color:#1a1a1a;margin-bottom:2px;}
+  .astra-tagline{font-size:8.5pt;color:#666;letter-spacing:0.03em;margin-bottom:6px;}
+  .astra-role-badge{display:inline-block;font-size:7.5pt;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;background:#1a1a1a;color:#fff;padding:3px 10px;border-radius:2px;}
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .service-card{border:0.5px solid #e0ddd8;border-radius:2px;padding:11px 13px;background:#faf9f7;}
+  .service-name{font-size:9pt;font-weight:600;color:#1a1a1a;margin-bottom:3px;}
+  .service-desc{font-size:8pt;color:#777;line-height:1.6;margin-bottom:0;}
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: COVER ===================== -->
+<div class="page cover-page">
+  <div>
+    <p class="cover-eyebrow">Student Career Portfolio · 2025</p>
+    <h1 class="cover-title">Student<br>Career<br>Portfolio</h1>
+    <p class="cover-name">Mayank Mandhani</p>
+    <p class="cover-subtitle">Student &nbsp;·&nbsp; Founder, Astra Studio &nbsp;·&nbsp; International Business Aspirant</p>
+    <blockquote class="cover-quote serif">"Curiosity, discipline, and continuous growth shape meaningful journeys."</blockquote>
+  </div>
+  <div>
+    <hr class="rule">
+    <p class="cover-footer">MAYANK RAVI MANDHANI &nbsp;·&nbsp; SURAT, GUJARAT, INDIA &nbsp;·&nbsp; 2025</p>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: PROFILE + ABOUT + ASTRA STUDIO ===================== -->
+<div class="page page-break">
+
+  <div class="section">
+    <h2>Personal Profile</h2>
+    <hr class="rule-heavy">
+    <div class="profile-row">
+      <div class="avatar"><span class="avatar-initials">MM</span></div>
+      <div class="profile-meta">
+        <p class="profile-name">Mayank Ravi Mandhani</p>
+        <p class="profile-title">Student &nbsp;|&nbsp; Founder, Astra Studio &nbsp;|&nbsp; Lifelong Learner</p>
+        <div class="contact-grid">
+          <span class="contact-label">Age</span><span>17</span>
+          <span class="contact-label">Location</span><span>Surat, Gujarat, India</span>
+          <span class="contact-label">Email</span><a href="mailto:mayankmadhyani@gmail.com">mayankmadhyani@gmail.com</a>
+          <span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/mayank-mandhyani-b4b976301/" target="_blank">linkedin.com/in/mayank-mandhyani-b4b976301</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>About Me</h2>
+    <hr class="rule-heavy">
+    <p>I am a seventeen-year-old student from Surat with an instinctive curiosity about how the world works — from the mechanics of a thriving business to the vast mysteries of the cosmos. Learning, for me, is not a task but a disposition; I am drawn to ideas that challenge assumptions and open new lines of thinking.</p>
+    <p>My passion for business and entrepreneurship runs deep. I have channelled it into founding Astra Studio — a digital marketing agency built from the ground up — while simultaneously maintaining a strong academic record and preparing for university abroad. Outside of work, I find equal joy in gaming, outdoor adventure, and the quiet satisfaction of expanding a curated collection of diecast models and trading cards.</p>
+    <p>Space has always held a particular pull on my imagination. In 2027, I plan to begin studying International Business at Curtin University Dubai — bringing together my appetite for global understanding, my business ambitions, and my commitment to continuous self-improvement. My long-term goal is straightforward: to become an entrepreneur who creates meaningful, lasting value.</p>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ASTRA STUDIO -->
+  <div class="section">
+    <h2>Venture — Astra Studio</h2>
+    <hr class="rule-heavy">
+
+    <div class="astra-header">
+      <div class="astra-logo-wrap">
+        <!-- Logo: place astra-logo.png in the same folder as this file -->
+        <img src="astra-logo.png" alt="Astra Studio Logo">
+      </div>
+      <div>
+        <p class="astra-name">Astra Studio</p>
+        <p class="astra-tagline">Digital Marketing &amp; Growth Agency &nbsp;·&nbsp; Surat, India</p>
+        <span class="astra-role-badge">Founder &amp; Director</span>
+      </div>
+    </div>
+
+    <p style="font-size:9pt;color:#444;line-height:1.75;margin-bottom:14px;">Astra Studio is a digital marketing agency founded with a clear mandate: help businesses grow their online presence through strategy-led marketing, search optimisation, and consistent brand communication. Operating out of Surat, the studio works with businesses seeking measurable results across search, social, and content — delivered with the precision of a larger agency and the personal attention of a specialist.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <p class="service-name">Search Engine Optimisation</p>
+        <p class="service-desc">Full-spectrum SEO — technical audits, on-page optimisation, keyword strategy, and link building to improve organic visibility and search rankings.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-name">Local SEO</p>
+        <p class="service-desc">Google Business Profile optimisation, local citation building, and geo-targeted keyword strategies for businesses serving specific cities or regions.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-name">E-commerce SEO</p>
+        <p class="service-desc">Product page and category optimisation, structured data implementation, and performance auditing for Shopify and other e-commerce platforms.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-name">Social Media Management</p>
+        <p class="service-desc">Content planning, copywriting, scheduling, and community management across Instagram, Facebook, and LinkedIn to build consistent brand presence.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-name">Digital Marketing Strategy</p>
+        <p class="service-desc">Integrated marketing plans that align search, social, and content channels — built around business objectives, target audiences, and measurable KPIs.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-name">Content &amp; Copywriting</p>
+        <p class="service-desc">Brand-aligned copy for websites, product descriptions, blogs, and social posts — written to engage audiences and perform well in search.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: EDUCATION + SKILLS + INTERESTS + VALUES ===================== -->
+<div class="page page-break">
+
+  <div class="section">
+    <h2>Education</h2>
+    <hr class="rule-heavy">
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-year">2020 – 2022 &nbsp;·&nbsp; CBSE Board</p>
+        <p class="tl-title">Scholar English Academy</p>
+        <p class="tl-sub">Class X — Senior Secondary</p>
+        <span class="tl-grade">87.8%</span>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">2022 – 2024 &nbsp;·&nbsp; CBSE Board</p>
+        <p class="tl-title">Scholar English Academy</p>
+        <p class="tl-sub">Class XII — Higher Secondary</p>
+        <span class="tl-grade">90%</span>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">2027 – 2031 &nbsp;·&nbsp; Upcoming</p>
+        <p class="tl-title">Curtin University Dubai</p>
+        <p class="tl-sub">Bachelor of International Business &nbsp;·&nbsp; Commencing 2027</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <h2>Skills</h2>
+    <hr class="rule-heavy">
+    <p style="font-size:8.5pt;color:#888;margin-bottom:14px;">Presented honestly, with an emphasis on trajectory over tenure.</p>
+    <div class="two-col">
+      <div>
+        <div class="skill-item">
+          <p class="skill-name">Digital Marketing &amp; SEO</p>
+          <div class="skill-bar-bg"><div class="skill-bar" style="width:50%"></div></div>
+          <p style="font-size:7.5pt;color:#aaa;margin-top:3px;">Actively practised through Astra Studio</p>
+        </div>
+        <div class="skill-item">
+          <p class="skill-name">Business Understanding</p>
+          <div class="skill-bar-bg"><div class="skill-bar" style="width:45%"></div></div>
+          <p style="font-size:7.5pt;color:#aaa;margin-top:3px;">Conceptual — building through study</p>
+        </div>
+        <div class="skill-item">
+          <p class="skill-name">Communication Skills</p>
+          <div class="skill-bar-bg"><div class="skill-bar" style="width:40%"></div></div>
+          <p style="font-size:7.5pt;color:#aaa;margin-top:3px;">Developing — clear and engaged</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:9pt;font-weight:500;color:#1a1a1a;margin-bottom:10px;">Core Attributes</p>
+        <span class="skill-tag">Curiosity</span>
+        <span class="skill-tag">Adaptability</span>
+        <span class="skill-tag">Continuous Learning</span>
+        <span class="skill-tag">Global Awareness</span>
+        <span class="skill-tag">Initiative</span>
+        <span class="skill-tag">Discipline</span>
+        <span class="skill-tag">Growth Mindset</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <h2>Interests</h2>
+    <hr class="rule-heavy">
+    <div class="two-col">
+      <div>
+        <p style="font-size:9pt;font-weight:500;margin-bottom:8px;">Professional Curiosities</p>
+        <p style="font-size:9pt;color:#555;">Business &amp; Entrepreneurship — how ventures are conceived, built, and scaled; the economics of decision-making; market dynamics.</p>
+        <p style="font-size:9pt;color:#555;margin-top:8px;">Space &amp; Astronomy — planetary science, cosmological theory, and the broader philosophical implications of our place in the universe.</p>
+      </div>
+      <div>
+        <p style="font-size:9pt;font-weight:500;margin-bottom:8px;">Personal Pursuits</p>
+        <p style="font-size:9pt;color:#555;">Gaming — principally Minecraft (Bedrock Edition), valued for creative thinking and collaborative play.</p>
+        <p style="font-size:9pt;color:#555;margin-top:8px;">Diecast Models &amp; Trading Cards — careful, deliberate collecting as an exercise in patience and appreciation for craft.</p>
+        <p style="font-size:9pt;color:#555;margin-top:8px;">Adventure &amp; Exploration — a preference for experiences that expand perspective.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <h2>Values</h2>
+    <hr class="rule-heavy">
+    <div class="three-col">
+      <div class="value-card">
+        <p class="value-name">Curiosity</p>
+        <p class="value-desc">The engine behind every discovery — a refusal to accept the surface of any question.</p>
+      </div>
+      <div class="value-card">
+        <p class="value-name">Growth</p>
+        <p class="value-desc">Progress measured not against others, but against yesterday's version of oneself.</p>
+      </div>
+      <div class="value-card">
+        <p class="value-name">Discipline</p>
+        <p class="value-desc">The bridge between intention and outcome — doing the work consistently, quietly.</p>
+      </div>
+      <div class="value-card">
+        <p class="value-name">Exploration</p>
+        <p class="value-desc">Welcoming the unfamiliar as an opportunity to learn rather than a reason for hesitation.</p>
+      </div>
+      <div class="value-card">
+        <p class="value-name">Authenticity</p>
+        <p class="value-desc">Showing up honestly — in relationships, in ambitions, and in the work produced.</p>
+      </div>
+      <div class="value-card">
+        <p class="value-name">Learning</p>
+        <p class="value-desc">Continuous, lifelong, and deliberate — formal and informal, structured and spontaneous.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 4: VISION + ROADMAP ===================== -->
+<div class="page page-break">
+
+  <div class="section">
+    <h2>Vision Statement</h2>
+    <hr class="rule-heavy">
+    <h3 class="serif" style="font-size:16pt;margin-bottom:12px;">Building the Future</h3>
+    <p>My ambition is not simply to participate in the business world — it is to help shape it. I envision a future in which I build ventures that solve real problems, create genuine value, and demonstrate what is possible when curiosity is paired with sustained effort. That future began with Astra Studio and continues with a commitment to education and global exposure at Curtin University Dubai, before maturing into the kind of entrepreneurial practice that leaves something meaningful behind.</p>
+    <p>Lifelong learning is not a slogan for me; it is the structure on which I intend to build everything else. Every book read, every client served, every new discipline attempted is another layer in the foundation. The entrepreneur I hope to become will be defined as much by intellectual breadth as by business acumen — someone who understands people, markets, and ideas in equal measure.</p>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <h2>Future Roadmap</h2>
+    <hr class="rule-heavy">
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-year">2025 – 2026</p>
+        <p class="tl-title">Scale Astra Studio &amp; Complete Higher Secondary</p>
+        <p class="tl-sub">Grow the agency's client base and service delivery. Finalise Class XII with distinction. Strengthen communication and self-management skills in preparation for university.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">2027</p>
+        <p class="tl-title">Begin at Curtin University Dubai</p>
+        <p class="tl-sub">Commence the Bachelor of International Business programme. Engage with peers from diverse cultural and professional backgrounds. Continue running Astra Studio remotely.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">2027 – 2031</p>
+        <p class="tl-title">Develop Business Knowledge &amp; Global Exposure</p>
+        <p class="tl-sub">Pursue internships, extracurricular leadership, and hands-on projects. Deepen understanding of international markets, strategy, and entrepreneurship.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">Long Term</p>
+        <p class="tl-title">Build Successful Ventures</p>
+        <p class="tl-sub">Translate education and experience into entrepreneurial impact. Create businesses that solve meaningful problems and reflect the values of continuous learning and authentic ambition.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 5: ATS RESUME ===================== -->
+<div class="page page-break">
+  <h2>ATS-Friendly Résumé</h2>
+  <hr class="rule-heavy">
+
+  <p class="resume-name">Mayank Ravi Mandhani</p>
+  <p class="resume-contact">
+    Surat, Gujarat, India &nbsp;·&nbsp; mayankmadhyani@gmail.com<br>
+    linkedin.com/in/mayank-mandhyani-b4b976301
+  </p>
+
+  <p class="resume-section-title">Professional Summary</p>
+  <p class="resume-summary">Motivated and entrepreneurially active student completing higher secondary education (CBSE, 90%). Founder of Astra Studio — a digital marketing and SEO agency based in Surat — with hands-on experience in search engine optimisation, social media management, and content strategy. Planning to pursue International Business at Curtin University Dubai (2027). Committed to continuous learning, disciplined self-development, and building a foundation for a meaningful entrepreneurial career.</p>
+
+  <p class="resume-section-title">Experience</p>
+  <div class="resume-item">
+    <div class="resume-item-header">
+      <span class="resume-item-title">Astra Studio — Founder &amp; Director</span>
+      <span class="resume-item-date">2025 – Present</span>
+    </div>
+    <p class="resume-item-sub">Digital Marketing &amp; SEO Agency &nbsp;·&nbsp; Surat, Gujarat, India</p>
+    <p class="resume-item-desc">Founded and operate a digital marketing agency offering SEO (technical, local, e-commerce), social media management, content strategy, and integrated digital marketing services. Responsible for client acquisition, service delivery, and strategic direction.</p>
+  </div>
+
+  <p class="resume-section-title">Education</p>
+  <div class="resume-item">
+    <div class="resume-item-header">
+      <span class="resume-item-title">Scholar English Academy — CBSE Board</span>
+      <span class="resume-item-date">2022 – 2024</span>
+    </div>
+    <p class="resume-item-sub">Class XII · Higher Secondary Certificate</p>
+    <p class="resume-item-desc">Aggregate: 90% &nbsp;·&nbsp; Surat, Gujarat, India</p>
+  </div>
+  <div class="resume-item">
+    <div class="resume-item-header">
+      <span class="resume-item-title">Scholar English Academy — CBSE Board</span>
+      <span class="resume-item-date">2020 – 2022</span>
+    </div>
+    <p class="resume-item-sub">Class X · Senior Secondary Certificate</p>
+    <p class="resume-item-desc">Aggregate: 87.8% &nbsp;·&nbsp; Surat, Gujarat, India</p>
+  </div>
+  <div class="resume-item">
+    <div class="resume-item-header">
+      <span class="resume-item-title">Curtin University Dubai</span>
+      <span class="resume-item-date">2027 (Upcoming)</span>
+    </div>
+    <p class="resume-item-sub">Bachelor of International Business (Planned)</p>
+    <p class="resume-item-desc">Dubai, UAE &nbsp;·&nbsp; Commencing 2027</p>
+  </div>
+
+  <p class="resume-section-title">Skills &amp; Competencies</p>
+  <p class="skills-inline"><strong>Marketing:</strong> SEO (Technical / Local / E-commerce) · Social Media Management · Content Strategy · Digital Marketing</p>
+  <p class="skills-inline"><strong>Attributes:</strong> Curiosity · Continuous Learning · Adaptability · Global Awareness · Discipline · Entrepreneurial Initiative</p>
+
+  <p class="resume-section-title">Interests</p>
+  <p class="skills-inline">Business &amp; Entrepreneurship · Space &amp; Astronomy · International Affairs · Gaming · Adventure · Diecast Model Collecting</p>
+
+  <p class="resume-section-title">Languages</p>
+  <p class="skills-inline">English (Proficient) · Hindi (Proficient) · Gujarati (Native)</p>
+
+  <hr class="rule" style="margin-top:20px;">
+  <p style="font-size:7.5pt;color:#aaa;text-align:center;">References available upon request.</p>
+</div>
+
+<!-- ===================== PAGE 6: COVER LETTER ===================== -->
+<div class="page page-break">
+  <h2>Professional Cover Letter Template</h2>
+  <hr class="rule-heavy">
+
+  <div class="letter-meta">
+    Mayank Ravi Mandhani<br>
+    Surat, Gujarat, India<br>
+    mayankmadhyani@gmail.com<br>
+    linkedin.com/in/mayank-mandhyani-b4b976301<br><br>
+    <span class="placeholder">[Date]</span><br><br>
+    <span class="placeholder">[Hiring Manager / Admissions Officer Name]</span><br>
+    <span class="placeholder">[Title / Department]</span><br>
+    <span class="placeholder">[Organisation / University Name]</span><br>
+    <span class="placeholder">[City, Country]</span>
+  </div>
+
+  <p style="font-size:9.5pt;color:#333;margin-bottom:16px;">Dear <span class="placeholder">[Mr. / Ms. / Dr. Last Name]</span>,</p>
+
+  <div class="letter-body">
+    <p>I am writing to express my sincere interest in the <span class="placeholder">[position / programme name]</span> at <span class="placeholder">[organisation / university name]</span>. With a strong academic record — including a 90% aggregate in my Class XII examinations (CBSE) — and direct entrepreneurial experience as the founder of Astra Studio, a digital marketing and SEO agency, I am confident that I would bring both commitment and genuine enthusiasm to this opportunity.</p>
+    <p>Founding Astra Studio has been my most formative experience to date. Building the agency from the ground up — defining services, acquiring clients, and delivering results across SEO, social media, and digital strategy — has given me a practical understanding of business that complements my academic background considerably. I have learned to think in systems, communicate with clarity, and solve problems under real constraints.</p>
+    <p>I am drawn to this opportunity at <span class="placeholder">[organisation / university]</span> because of <span class="placeholder">[specific reason — programme structure, faculty, reputation, location, values, etc.]</span>. I believe the environment there would challenge and sharpen the qualities I have been developing — global awareness, strategic thinking, and a deep respect for the discipline that meaningful work requires.</p>
+    <p>I would welcome the opportunity to discuss how my background and ambitions align with what <span class="placeholder">[organisation / university]</span> is looking for. I am available at your convenience and can be reached at mayankmadhyani@gmail.com.</p>
+  </div>
+
+  <p style="font-size:9.5pt;color:#333;margin-top:16px;">Thank you sincerely for your time and consideration.</p>
+  <br>
+  <p style="font-size:9.5pt;color:#333;">Yours sincerely,<br><br><br><strong>Mayank Ravi Mandhani</strong><br><span style="font-size:8pt;color:#888;">Founder, Astra Studio</span></p>
+</div>
+
+<!-- ===================== PAGE 7: PHILOSOPHY + CLOSING ===================== -->
+<div class="page page-break">
+
+  <div class="section">
+    <h2>Personal Philosophy</h2>
+    <hr class="rule-heavy">
+    <h3 class="serif" style="font-size:15pt;margin-bottom:18px;">Principles I Live By</h3>
+    <div class="principle">
+      <span class="principle-num">1</span>
+      <p class="principle-text"><strong>Curiosity drives learning.</strong> Every question asked is a door opened. I have never been satisfied with the first answer — the most interesting discoveries live a few questions deeper, and I have learned to be comfortable sitting with complexity rather than retreating to easy conclusions.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-num">2</span>
+      <p class="principle-text"><strong>Growth comes through consistency.</strong> Talent is a starting point, not a destination. The people I admire most are not those with the most innate ability, but those who show up every day and do the work — even when progress is invisible. Consistency, compounded over time, produces results that no single burst of effort can match.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-num">3</span>
+      <p class="principle-text"><strong>Exploration creates opportunities.</strong> The best things in life — the best ideas, the most meaningful relationships, the most interesting work — rarely come from staying within familiar territory. I try to remain open to the unfamiliar, because most genuinely good things begin outside one's comfort zone.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-num">4</span>
+      <p class="principle-text"><strong>Discipline creates results.</strong> Motivation is variable; discipline is not. I have come to understand that the gap between where I am and where I want to be is primarily a question of consistent, deliberate effort — and that this is ultimately good news, because effort is something I can control.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <h2>Looking Ahead</h2>
+    <hr class="rule-heavy">
+    <p>There is a particular kind of clarity that comes from understanding what you value and where you are headed. I do not yet have all the answers — and I have learned to see that not as a deficiency but as an invitation. The years ahead hold an education, a city I have not yet lived in, industries I have not yet fully explored, and problems I have not yet imagined solving. I look forward to all of it.</p>
+    <p>What I carry into that future is a commitment to learning earnestly, contributing thoughtfully, and building things that matter. Astra Studio is proof that entrepreneurial ambition does not wait for the right moment — it creates one. That same disposition will define everything that comes next.</p>
+    <p>This portfolio is not a summary of achievements. It is the beginning of a record — a document I intend to add to, revise, and look back on as the journey unfolds. Wherever it leads, I intend to go with my eyes open, my mind engaged, and my ambitions intact.</p>
+    <blockquote class="final-quote">"The best preparation for tomorrow is doing your best today."</blockquote>
+    <p style="text-align:center;font-size:8pt;color:#aaa;letter-spacing:0.08em;">MAYANK RAVI MANDHANI &nbsp;·&nbsp; FOUNDER, ASTRA STUDIO &nbsp;·&nbsp; SURAT, GUJARAT, INDIA &nbsp;·&nbsp; 2025</p>
+  </div>
+</div>
+
+</body>
+</html>
